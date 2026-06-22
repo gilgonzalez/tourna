@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@import "react-big-calendar/lib/css/react-big-calendar.css";
+@import "react-big-calendar/lib/addons/dragAndDrop/styles.css";
+@import "react-day-picker/style.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --surface: #f4f7fb;
+  --surface-strong: #ffffff;
+  --surface-contrast: #eef3fb;
+  --muted: #667085;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --accent: #c7ff3f;
+  --accent-strong: #9ce60f;
+  --accent-ink: #11151d;
+  --danger: #dc2626;
+  --success: #059669;
+  --warning: #d97706;
+  --ring: rgba(181, 255, 57, 0.45);
+  --shadow-sport: 0 18px 50px rgba(15, 23, 42, 0.08);
+  --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.06);
+  --radius-panel: 28px;
+  --radius-card: 24px;
+  --radius-soft: 20px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --surface: #10141d;
+    --surface-strong: #121826;
+    --surface-contrast: #182133;
+    --muted: #98a2b3;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --accent: #c7ff3f;
+    --accent-strong: #e3ff8c;
+    --accent-ink: #11151d;
+    --danger: #f87171;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --ring: rgba(199, 255, 63, 0.3);
+    --shadow-sport: 0 22px 60px rgba(0, 0, 0, 0.35);
+    --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.22);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 10%, transparent 90%), transparent 26%),
+    radial-gradient(circle at bottom right, color-mix(in srgb, var(--foreground) 4%, transparent 96%), transparent 28%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.surface-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 92%, white 8%), var(--surface));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sport);
+}
+
+.admin-shell {
+  position: relative;
+}
+
+.admin-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top, color-mix(in srgb, var(--accent) 14%, transparent 86%), transparent 36%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, transparent 22%), transparent 38%);
+  opacity: 0.8;
+}
+
+.admin-panel {
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 94%, white 6%), color-mix(in srgb, var(--surface) 92%, transparent 8%));
+  box-shadow: var(--shadow-sport);
+  border-radius: var(--radius-panel);
+}
+
+.admin-soft-panel {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-strong) 82%, transparent 18%);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-card);
+}
+
+.admin-subtle-panel {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-contrast) 82%, transparent 18%);
+  border-radius: var(--radius-soft);
+}
+
+.admin-metric-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 96%, white 4%), color-mix(in srgb, var(--surface) 94%, transparent 6%));
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-empty-state {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface-strong) 78%, transparent 22%);
+  color: var(--muted);
+}
+
+.admin-grid-bg {
+  position: relative;
+  isolation: isolate;
+}
+
+.admin-grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 58%, transparent 42%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 58%, transparent 42%) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 72%);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.sport-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent 30%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 70%, transparent 30%) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.admin-big-calendar .rbc-calendar {
+  min-height: 780px;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.admin-big-calendar .rbc-toolbar {
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.admin-big-calendar .rbc-toolbar .rbc-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-big-calendar .rbc-toolbar button {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-strong) 84%, transparent 16%);
+  color: var(--foreground);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 150ms ease;
+}
+
+.admin-big-calendar .rbc-toolbar button:hover,
+.admin-big-calendar .rbc-toolbar button:focus-visible {
+  border-color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-strong) 88%);
+}
+
+.admin-big-calendar .rbc-toolbar button.rbc-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.admin-big-calendar .rbc-toolbar-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.admin-big-calendar .rbc-time-view,
+.admin-big-calendar .rbc-time-header,
+.admin-big-calendar .rbc-time-content,
+.admin-big-calendar .rbc-header,
+.admin-big-calendar .rbc-timeslot-group,
+.admin-big-calendar .rbc-time-slot,
+.admin-big-calendar .rbc-day-bg,
+.admin-big-calendar .rbc-time-gutter,
+.admin-big-calendar .rbc-time-content > * + * > * {
+  border-color: color-mix(in srgb, var(--line) 78%, transparent 22%);
+}
+
+.admin-big-calendar .rbc-time-view,
+.admin-big-calendar .rbc-month-view {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-strong) 86%, transparent 14%);
+}
+
+.admin-big-calendar .rbc-header {
+  padding: 12px 8px;
+  background: color-mix(in srgb, var(--surface-contrast) 84%, transparent 16%);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.admin-big-calendar .rbc-time-gutter,
+.admin-big-calendar .rbc-label {
+  background: color-mix(in srgb, var(--surface) 82%, transparent 18%);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-big-calendar .rbc-time-slot {
+  min-height: 34px;
+}
+
+.admin-big-calendar .rbc-today {
+  background: color-mix(in srgb, var(--accent) 10%, transparent 90%);
+}
+
+.admin-big-calendar .rbc-current-time-indicator {
+  background-color: var(--accent-strong);
+}
+
+.admin-big-calendar .rbc-event,
+.admin-big-calendar .rbc-background-event {
+  border: none;
+  border-radius: 18px;
+  padding: 0;
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-big-calendar .admin-scheduler-event {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  color: white;
+}
+
+.admin-big-calendar .admin-scheduler-event--reservation {
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.92), rgba(2, 132, 199, 0.92));
+}
+
+.admin-big-calendar .admin-scheduler-event--class {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.95), rgba(217, 119, 6, 0.95));
+}
+
+.admin-big-calendar .admin-scheduler-event--match {
+  background: linear-gradient(180deg, rgba(132, 204, 22, 0.95), rgba(101, 163, 13, 0.95));
+}
+
+.admin-big-calendar .rbc-slot-selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent 76%);
+  border: 1px solid color-mix(in srgb, var(--accent-strong) 64%, transparent 36%);
+}
+
+.rdp-admin {
+  --rdp-accent-color: var(--accent-ink);
+  --rdp-accent-background-color: var(--accent);
+  --rdp-day_button-border-radius: 16px;
+  --rdp-day_button-height: 40px;
+  --rdp-day_button-width: 40px;
+  --rdp-nav_button-height: 36px;
+  --rdp-nav_button-width: 36px;
+  --rdp-animation_duration: 0.15s;
+  margin: 0;
+  color: var(--foreground);
+}
+
+.rdp-admin .rdp-months {
+  justify-content: center;
+}
+
+.rdp-admin .rdp-caption_label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rdp-admin .rdp-weekday {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rdp-admin .rdp-day_button:hover {
+  border-color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-strong) 90%);
+}
+
+.rdp-admin .rdp-today .rdp-day_button {
+  border-color: color-mix(in srgb, var(--accent-strong) 70%, transparent 30%);
+}
+
+@media (max-width: 1024px) {
+  .admin-big-calendar .rbc-calendar {
+    min-height: 680px;
+  }
+
+  .admin-big-calendar .rbc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-big-calendar .rbc-toolbar-label {
+    text-align: left;
+  }
+}
