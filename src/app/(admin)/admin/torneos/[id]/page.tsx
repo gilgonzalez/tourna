@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin, Trophy } from "lucide-react";
 
 import AdminSectionHeader from "@/app/(admin)/admin/_components/AdminSectionHeader";
+import TournamentPosterEditorLoader from "@/app/(admin)/admin/torneos/[id]/TournamentPosterEditorLoader";
 import { getTournamentStatusVariant } from "@/app/(admin)/admin/_components/admin-ui";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -130,6 +131,16 @@ export default async function AdminTournamentDetailPage(props: { params: Promise
           ) : null}
         </CardContent>
       </Card>
+
+      <TournamentPosterEditorLoader
+        title={messages.adminTournamentDetail.posterEditorTitle}
+        description={messages.adminTournamentDetail.posterEditorDescription}
+        loadingLabel={messages.adminTournamentDetail.posterEditorLoading}
+        tournamentName={tournament.name}
+        dateLabel={formatDateRange(tournament.startDate, tournament.endDate, locale)}
+        cityLabel={tournament.city}
+        posterUrl={tournament.posterUrl}
+      />
     </div>
   );
 }

@@ -26,6 +26,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
+    "konva": "^10.3.0",
     "lucide-react": "^1.21.0",
     "next": "15.5.19",
     "next-auth": "^4.24.14",
@@ -35,6 +36,7 @@
     "react-day-picker": "^10.0.1",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.80.0",
+    "react-konva": "^19.2.5",
     "tailwind-merge": "^3.6.0",
     "zod": "^4.4.3"
   },

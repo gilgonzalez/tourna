@@ -204,6 +204,9 @@ export type AppMessages = {
     notFound: string;
     publicUrl: string;
     emptyCategories: string;
+    posterEditorTitle: string;
+    posterEditorDescription: string;
+    posterEditorLoading: string;
   };
   adminTournamentNew: {
     title: string;
@@ -407,6 +410,9 @@ export const messages: Record<Locale, AppMessages> = {
       notFound: "Torneo no encontrado.",
       publicUrl: "URL pública",
       emptyCategories: "—",
+      posterEditorTitle: "Editor de cartel",
+      posterEditorDescription: "Primera integración de react-konva para componer fondo, textos e imágenes y exportar PNG.",
+      posterEditorLoading: "Cargando editor de cartel...",
     },
     adminTournamentNew: {
       title: "Crear torneo",
@@ -642,6 +648,9 @@ export const messages: Record<Locale, AppMessages> = {
       notFound: "Tournament not found.",
       publicUrl: "Public URL",
       emptyCategories: "—",
+      posterEditorTitle: "Poster editor",
+      posterEditorDescription: "First react-konva integration to compose background, texts and images and export PNG.",
+      posterEditorLoading: "Loading poster editor...",
     },
     adminTournamentNew: {
       title: "Create tournament",
